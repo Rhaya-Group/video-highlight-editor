@@ -16,6 +16,12 @@ highlights.json written by highlight.py.
 Import: File > Import > XML in Final Cut Pro. The video file must stay at the
 same path. Premiere Pro does not read FCPXML; use the SRT there.
 """
+# Install any missing packages before loading heavy ones (see ensure_deps.py).
+import os as _os
+import sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import ensure_deps as _ensure_deps
+_ensure_deps.ensure()
 import argparse
 import json
 import os

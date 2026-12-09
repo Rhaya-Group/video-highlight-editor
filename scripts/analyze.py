@@ -10,6 +10,12 @@ Writes OUTDIR/analysis.json with:
               arousal score and a sound-based emotion cue
 Needs: numpy, faster-whisper; ffmpeg on PATH or the imageio-ffmpeg package.
 """
+# Install any missing packages before loading heavy ones (see ensure_deps.py).
+import os as _os
+import sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import ensure_deps as _ensure_deps
+_ensure_deps.ensure()
 import argparse
 import json
 import os

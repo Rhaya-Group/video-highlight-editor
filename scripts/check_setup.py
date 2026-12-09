@@ -7,6 +7,12 @@ Usage:
 Prints what is installed, which GPU path will be used, and the exact command to
 install anything missing. Run it once before the first analysis.
 """
+# Install any missing packages before loading heavy ones (see ensure_deps.py).
+import os as _os
+import sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import ensure_deps as _ensure_deps
+_ensure_deps.ensure()
 import importlib
 import os
 import platform

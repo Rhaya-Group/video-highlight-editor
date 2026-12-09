@@ -9,7 +9,7 @@ Scripts in `scripts/` run in order. Claude does the judgement between steps.
 
 | Step | Script | Output |
 |---|---|---|
-| 0. Check setup | `check_setup.py` | what is installed, which GPU path will be used, install command if missing |
+| 0. Setup | `setup.command` / `setup.bat` / `setup.sh` | what is installed, which GPU path will be used, install command if missing |
 | 1. Analyze | `analyze.py` | `analysis.json`: transcript with word timing, per-second sound features and emotion cue |
 | 2. Highlight | `highlight.py` | ranked clips for the user's intent, optionally cut to mp4 |
 | 3. Subtitle | `subtitles.py` | `subtitles.srt` (plain, importable), `subtitles.ass` (styled), optional `burned.mp4` |
@@ -19,25 +19,17 @@ Paths below are relative to this skill folder. `OUT` is a working folder for thi
 
 **Commands:** the examples use `python`. On Windows, use `python` or `py`. On macOS and Linux, use `python3` if `python` is not found. Forward slashes work in paths on all three systems.
 
-## Setup (once)
+## Setup (once, no coding needed)
 
-Run the checker first. It reports what is missing and prints the exact install command for this machine:
+Komponen yang dibutuhkan (faster-whisper, numpy, imageio-ffmpeg) dipasang otomatis. Tidak perlu install manual.
 
-```bash
-python scripts/check_setup.py
-```
+- **macOS:** double-click `setup.command` di folder skill. Jika macOS memblokir, klik kanan lalu pilih **Open**.
+- **Windows:** double-click `setup.bat`. Python 3.9 atau lebih baru harus sudah terpasang dari python.org (centang "Add python.exe to PATH").
+- **Linux:** jalankan `./setup.sh` dari terminal.
 
-To install everything by hand:
+Setup menampilkan apa yang sudah siap, GPU yang akan dipakai, dan apa yang masih kurang. Script lain juga memasang komponen yang kurang secara otomatis saat pertama kali dijalankan, jadi setelah `git pull` biasanya tidak perlu langkah tambahan.
 
-```bash
-python -m pip install faster-whisper numpy imageio-ffmpeg
-```
-
-- **Windows:** install Python 3.9 or newer from python.org and tick "Add python.exe to PATH". If `python` is not found, use `py -m pip install ...`.
-- **macOS:** `python3 -m pip install ...` works. Homebrew (`brew install ffmpeg`) is optional.
-- **Linux:** `python3 -m pip install ...` works. If pip is missing, install it with your package manager (for example `sudo apt install python3-pip`). `apt install ffmpeg` is optional.
-
-`imageio-ffmpeg` supplies ffmpeg on all three systems when no system ffmpeg is installed, so ffmpeg is not required separately.
+`imageio-ffmpeg` menyediakan ffmpeg di ketiga sistem, jadi ffmpeg tidak perlu dipasang terpisah.
 
 ## GPU or CPU
 
