@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: funny-moments-fcpxml
+expected_outcome: |
+  A timeline.fcpxml for the funny clip(s) of sample.mp4, at 25 fps, with plain titles and no animation, plus a reply listing the clips with timecodes and their reasons.
+context:
+  scaffold_script: place-files.sh

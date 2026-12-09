@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: plain-subtitles-lower-third
+expected_outcome: |
+  The subtitle files cover the 4-17 second part of sample.mp4 as plain white text with a black outline, placed in the lower third, and the reply explains how to import them.
+context:
+  scaffold_script: place-files.sh
