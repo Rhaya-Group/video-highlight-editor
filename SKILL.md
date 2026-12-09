@@ -31,6 +31,8 @@ Setup menampilkan apa yang sudah siap, GPU yang akan dipakai, dan apa yang masih
 
 `imageio-ffmpeg` menyediakan ffmpeg di ketiga sistem, jadi ffmpeg tidak perlu dipasang terpisah.
 
+**For the AI agent running this skill:** before Step 1, run `python scripts/check_setup.py` (use `python3` on macOS/Linux if `python` is not found). It installs faster-whisper, numpy and imageio-ffmpeg automatically when they are missing, and ffmpeg comes with imageio-ffmpeg. Do not start Step 1 until it reports ready. If it fails, or this environment has no internet access or no permission to install packages, stop and tell the user: the analysis cannot run in this environment, and they need to run `setup.command` (macOS), `setup.bat` (Windows) or `setup.sh` (Linux) on their own computer, then try again.
+
 ## GPU or CPU
 
 `analyze.py --device auto` (default) tests the GPU and falls back to CPU if it fails, so the same command works everywhere:
